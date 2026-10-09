@@ -70,5 +70,3 @@ Context-aware assistants adapt to the user's role and the page they are working 
 [Full product gallery](docs/GALLERY.md) · [AI features](docs/AI-FEATURES.md) · [Technical retrieval](docs/RAG.md) · [Analytics & reports](docs/ANALYTICS-REPORTS.md) · [Roles & Monitor Modes](docs/ROLES.md) · [Answer checks](docs/ANSWER-CHECKS.md)
 
 EVDash is a collaborative engineering project. Continued development focuses on real-data integration, broader technical knowledge and reviewed repair-outcome feedback.
-
-*The captures use a controlled network dataset; charger actions shown here do not reach physical equipment. Implementation source code and confidential operational data are not included.*
