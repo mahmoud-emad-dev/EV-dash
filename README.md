@@ -18,23 +18,6 @@ The Copilot surfaces relevant operational findings and suggested questions, then
 
 [![EVDash AI Copilot with contextual recommendations](media/showcase/readme/02-copilot-welcome.webp)](media/showcase/full/02-copilot-welcome.webp)
 
-### Intelligence in action
-
-**Intelligent diagnostics**<br>
-Correlate charger faults, operational history and manufacturer references.
-
-[![Evidence-based charger fault diagnosis](media/showcase/readme/03-copilot-diagnosis.webp)](media/showcase/full/03-copilot-diagnosis.webp)
-
-**Conversational analytics**<br>
-Explore network performance, site rankings and management priorities.
-
-[![Conversational monthly operational report](media/showcase/readme/04-copilot-monthly-report.webp)](media/showcase/full/04-copilot-monthly-report.webp)
-
-**Pattern intelligence**<br>
-Investigate repeated faults across models, firmware and locations.
-
-[![Recurring faults by equipment and firmware](media/showcase/readme/05-copilot-pattern-analysis.webp)](media/showcase/full/05-copilot-pattern-analysis.webp)
-
 ## One platform. Four operational experiences.
 
 Context-aware assistants adapt to the user's role and the page they are working on, bringing relevant analysis and recommendations directly into operational workflows.
@@ -47,6 +30,29 @@ Context-aware assistants adapt to the user's role and the page they are working 
   <tr>
     <td width="50%" valign="top"><a href="media/showcase/full/08-role-engineer.webp"><img src="media/showcase/readme/08-role-engineer.webp" alt="Maintenance Engineer: Charger details with technical AI" width="100%"></a><br><b>Maintenance Engineer</b><br>Charger history, technical references and evidence-based troubleshooting.</td>
     <td width="50%" valign="top"><a href="media/showcase/full/09-role-client.webp"><img src="media/showcase/readme/09-role-client.webp" alt="Client Portal: Site overview with contextual AI" width="100%"></a><br><b>Site / Mall Manager</b><br>Site-specific service status, charging activity and accessible summaries.</td>
+  </tr>
+</table>
+
+## Intelligence in action
+
+<table>
+  <tr>
+    <td width="70%"><a href="media/showcase/full/03-copilot-diagnosis.webp"><img src="media/showcase/readme/03-copilot-diagnosis.webp" alt="Evidence-based charger fault diagnosis" width="100%"></a></td>
+    <td width="30%" valign="middle"><h3>Intelligent diagnostics</h3>Correlate charger faults, operational history and manufacturer references.</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="30%" valign="middle"><h3>Conversational analytics</h3>Explore network performance, site rankings and management priorities.</td>
+    <td width="70%"><a href="media/showcase/full/04-copilot-monthly-report.webp"><img src="media/showcase/readme/04-copilot-monthly-report.webp" alt="Conversational monthly operational report" width="100%"></a></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="70%"><a href="media/showcase/full/05-copilot-pattern-analysis.webp"><img src="media/showcase/readme/05-copilot-pattern-analysis.webp" alt="Recurring faults by equipment and firmware" width="100%"></a></td>
+    <td width="30%" valign="middle"><h3>Pattern intelligence</h3>Investigate repeated faults across models, firmware and locations.</td>
   </tr>
 </table>
 
