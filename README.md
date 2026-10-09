@@ -20,13 +20,20 @@ The Copilot surfaces relevant operational findings and suggested questions, then
 
 ### Intelligence in action
 
-<table>
-  <tr>
-    <td width="33%" valign="top"><a href="media/showcase/full/03-copilot-diagnosis.webp"><img src="media/showcase/readme/03-copilot-diagnosis.webp" alt="Evidence-based charger fault diagnosis" width="100%"></a><br><b>Intelligent diagnostics</b><br>Correlate charger faults, operational history and manufacturer references.</td>
-    <td width="33%" valign="top"><a href="media/showcase/full/04-copilot-monthly-report.webp"><img src="media/showcase/readme/04-copilot-monthly-report.webp" alt="Conversational monthly operational report" width="100%"></a><br><b>Conversational analytics</b><br>Explore network performance, site rankings and management priorities.</td>
-    <td width="33%" valign="top"><a href="media/showcase/full/05-copilot-pattern-analysis.webp"><img src="media/showcase/readme/05-copilot-pattern-analysis.webp" alt="Recurring faults by equipment and firmware" width="100%"></a><br><b>Pattern intelligence</b><br>Investigate repeated faults across models, firmware and locations.</td>
-  </tr>
-</table>
+**Intelligent diagnostics**<br>
+Correlate charger faults, operational history and manufacturer references.
+
+[![Evidence-based charger fault diagnosis](media/showcase/readme/03-copilot-diagnosis.webp)](media/showcase/full/03-copilot-diagnosis.webp)
+
+**Conversational analytics**<br>
+Explore network performance, site rankings and management priorities.
+
+[![Conversational monthly operational report](media/showcase/readme/04-copilot-monthly-report.webp)](media/showcase/full/04-copilot-monthly-report.webp)
+
+**Pattern intelligence**<br>
+Investigate repeated faults across models, firmware and locations.
+
+[![Recurring faults by equipment and firmware](media/showcase/readme/05-copilot-pattern-analysis.webp)](media/showcase/full/05-copilot-pattern-analysis.webp)
 
 ## One platform. Four operational experiences.
 
