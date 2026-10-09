@@ -4,7 +4,7 @@
 
 A language model writes well, but it can invent a number or sound too certain. EVDash splits the work: **code finds the facts, the model explains them, and code checks the result.**
 
-![An answer with the evidence and sources behind it](../media/screenshots/s23-answer-check.png)
+![An answer with the evidence and sources behind it](../media/showcase/full/03-copilot-diagnosis.webp)
 
 ## What is checked
 
@@ -27,7 +27,7 @@ Exact code lookups, refused commands and requests for items outside the user's a
 
 The assistant reads through the operations API with the signed-in user's own permissions. Data outside their sites is not in the fact sheet, so the model cannot reveal it.
 
-![A request outside the client's own sites](../media/screenshots/s19-scope.png)
+![A request outside the client's own sites](../media/showcase/gallery/access-limits.webp)
 
 ## Evidence sets the confidence
 
@@ -39,7 +39,11 @@ The assistant reads through the operations API with the signed-in user's own per
 | Chargers at one site lose contact within minutes of each other | High, for a shared network or power problem |
 | Very weak mobile signal before one charger loses contact | High, for a signal problem |
 
-![An answer that states what the data cannot confirm](../media/screenshots/s16-uncertainty.png)
+![An answer that states what the data cannot confirm](../media/showcase/gallery/uncertainty.webp)
+
+A reader can ask how a conclusion was reached.
+
+![The evidence behind a conclusion](../media/showcase/gallery/answer-feedback.webp)
 
 ## Evaluation
 
@@ -52,6 +56,6 @@ The assistant reads through the operations API with the signed-in user's own per
 
 The run also confirms that no command was sent. Some scenarios are answered by code alone, as described above.
 
-**Limits.** This is an internal set, used while building the assistant and run on simulated data. It is not an independent benchmark and does not measure accuracy on a real network. The checks stop unsupported numbers and unsafe advice. They cannot prove that every sentence is the best reading of the facts, which is why sources and evidence are shown. Retrieval has [its own check](RAG.md#validation).
+**Limits.** This is an internal set, used while building the assistant and run on a controlled network dataset. It is not an independent benchmark and does not measure accuracy on a real network. The checks stop unsupported numbers and unsafe advice. They cannot prove that every sentence is the best reading of the facts, which is why sources and evidence are shown.
 
 [← Back to the overview](../README.md)

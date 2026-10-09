@@ -4,7 +4,7 @@
 
 Every figure in a report is calculated by code. The model receives the finished figures, explains them and recommends next steps. It is not asked to do arithmetic, and a number that is not in the facts is rejected. [Answer checks](ANSWER-CHECKS.md)
 
-![A monthly performance report](../media/screenshots/s01-monthly-report.png)
+![A monthly performance report](../media/showcase/full/04-copilot-monthly-report.webp)
 
 ## Equal periods
 
@@ -12,8 +12,6 @@ Every figure in a report is calculated by code. The model receives the finished 
 - The previous period has the same length and ends at the same time of day. A half-finished day is not compared with a full one.
 - If the history has no earlier period, the report compares the two halves of the current one and says so. This is the case for the 30-day report here: the latest 14 days against the 14 days before them.
 - If there is too little data to compare, no trend is given.
-
-![Two equal periods compared](../media/screenshots/s02-comparison.png)
 
 ## How the main figures are calculated
 
@@ -51,19 +49,17 @@ Low revenue alone does not make a site weak. It may have fewer or slower charger
 
 **Downtime or low use?** For the weaker sites, the assistant sets estimated missed revenue from downtime beside the shortfall against that average. The average is a benchmark, not proven lost sales, and the answer says so.
 
-![Sites compared by availability and estimated revenue](../media/screenshots/s03-site-ranking.png)
-
 ## Repeated faults and software versions
 
 Faults are grouped by vendor, model, software version and code. A software version is highlighted only when at least three of its units have the fault and the affected share is at least three times that of the other versions. This is a pattern to raise with the vendor, not proof.
 
-![One software version compared with the others](../media/screenshots/s04-vendor-analysis.png)
+![One software version compared with the others](../media/showcase/full/05-copilot-pattern-analysis.webp)
 
 ## Limits
 
 - Missed revenue assumes average use. It does not know whether a driver used the charger next to it, or how busy that hour would have been.
 - High availability with low coverage is not good news, so coverage is part of the facts.
 - An incident that cleared is not counted as a confirmed repair.
-- The network is simulated. The figures show how the method works, not the results of a real operator.
+- The figures come from a controlled network dataset. They show how the method works, not the results of a real operator.
 
 [← Back to the overview](../README.md)

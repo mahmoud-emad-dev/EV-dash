@@ -22,19 +22,19 @@ Each role has its own pages, wording and data. The API applies the user's access
 
 ## Operations Manager
 
-![The Operations Manager's view](../media/screenshots/role-manager.png)
+![The Operations Manager's view](../media/showcase/full/06-role-manager.webp)
 
 ## Operations Employee
 
-![The Operations Employee's view](../media/screenshots/role-employee.png)
+![The Operations Employee's view](../media/showcase/full/07-role-employee.webp)
 
 ## Maintenance Engineer
 
-![The Maintenance Engineer's view](../media/screenshots/role-engineer.png)
+![The Maintenance Engineer's view](../media/showcase/full/08-role-engineer.webp)
 
 ## Client
 
-![The client's view of their own sites](../media/screenshots/role-client.png)
+![The client's view of their own sites](../media/showcase/full/09-role-client.webp)
 
 ## Monitor boards
 
@@ -43,12 +43,22 @@ Full-screen boards show the same data on a wall screen or in the field.
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../media/screenshots/monitor-manager.png"><img src="../media/screenshots/monitor-manager.png" width="100%" alt="Manager board: Network performance at a glance"></a><br>
+      <a href="../media/showcase/gallery/monitor-manager.webp"><img src="../media/showcase/gallery/monitor-manager.webp" width="100%" alt="Manager board: Network performance at a glance"></a><br>
       <b>Manager board</b><br>Network performance at a glance
     </td>
     <td width="50%" valign="top">
-      <a href="../media/screenshots/monitor-field.png"><img src="../media/screenshots/monitor-field.png" width="100%" alt="Field board: Jobs and chargers in the field"></a><br>
-      <b>Field board</b><br>Jobs and chargers in the field
+      <a href="../media/showcase/gallery/monitor-operations.webp"><img src="../media/showcase/gallery/monitor-operations.webp" width="100%" alt="Operations board: The network map with a brief of what needs attention"></a><br>
+      <b>Operations board</b><br>The network map with a brief of what needs attention
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="../media/showcase/gallery/monitor-field.webp"><img src="../media/showcase/gallery/monitor-field.webp" width="100%" alt="Field board: Field jobs, technicians and the map"></a><br>
+      <b>Field board</b><br>Field jobs, technicians and the map
+    </td>
+    <td width="50%" valign="top">
+      <a href="../media/showcase/gallery/monitor-client.webp"><img src="../media/showcase/gallery/monitor-client.webp" width="100%" alt="Client board: Service status at the client's own sites"></a><br>
+      <b>Client board</b><br>Service status at the client's own sites
     </td>
   </tr>
 </table>

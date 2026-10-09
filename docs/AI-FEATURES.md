@@ -10,15 +10,15 @@
 
 **What it does:** compares the charger's incidents by fault and time of day, looks for the same fault on neighbouring units, compares software versions and looks up the vendor code. The engineer gets a likely cause, the evidence, a confidence level and an order of checks.
 
-![A diagnosis beside the charger it is about](../media/screenshots/role-engineer.png)
+![A diagnosis beside the charger it is about](../media/showcase/full/08-role-engineer.webp)
 
 An engineer can also ask about the OCPP messages behind an answer.
 
-![Charger events around a failed session](../media/screenshots/s15-session-analysis.png)
+![What happened during a failed session, with its source](../media/showcase/gallery/session-analysis.webp)
 
 When the data shows the symptom but not the cause, the answer says so.
 
-![An answer that states what the data cannot confirm](../media/screenshots/s16-uncertainty.png)
+![An answer that states what the data cannot confirm](../media/showcase/gallery/uncertainty.webp)
 
 ## Vendor codes and symptoms
 
@@ -26,7 +26,7 @@ When the data shows the symptom but not the cause, the answer says so.
 
 **What it does:** finds the exact code and returns its published meaning with the source. A symptom described in plain words uses text and semantic search. Past cases from the team's own records can appear beside the documents. [How retrieval works](RAG.md)
 
-![A vendor code with its published meaning and source](../media/screenshots/s12-exact-code.png)
+![A vendor code with its published meaning and source](../media/showcase/gallery/vendor-code.webp)
 
 ## Reports and site comparison
 
@@ -34,7 +34,7 @@ When the data shows the symptom but not the cause, the answer says so.
 
 **What it does:** reports sessions, energy, availability and estimated revenue, compares equal periods and ranks sites. The model explains the figures and recommends next steps. [How the figures are calculated](ANALYTICS-REPORTS.md)
 
-![A monthly performance report](../media/screenshots/s01-monthly-report.png)
+![A monthly performance report](../media/showcase/full/04-copilot-monthly-report.webp)
 
 ## Vendor comparison
 
@@ -42,7 +42,7 @@ When the data shows the symptom but not the cause, the answer says so.
 
 **What it does:** compares units of the same model by software version. A clear difference is described as a pattern to raise with the vendor, not as proof.
 
-![One software version compared with the others](../media/screenshots/s04-vendor-analysis.png)
+![One software version compared with the others](../media/showcase/full/05-copilot-pattern-analysis.webp)
 
 ## Daily work
 
@@ -50,9 +50,9 @@ When the data shows the symptom but not the cause, the answer says so.
 |---|---|
 | **Plan the day** | Suggests who goes to which site, and points out an engineer with open work in two cities |
 | **Shared outage** | Groups chargers at one site that lost contact in the same minute, so one visit is planned, not two |
-| **Shift handover** | Lists what changed in the last 8 hours, what is open and what comes first |
+| **Shift start and handover** | Lists what changed in the last 8 hours, what is open and what comes first |
 
-![A plan for the day, by engineer and site](../media/screenshots/s05-engineer-plan.png)
+![A plan for the day, by engineer and site](../media/showcase/gallery/engineer-plan.webp)
 
 ## Findings on each page
 
@@ -60,11 +60,11 @@ When the data shows the symptom but not the cause, the answer says so.
 
 **What it does:** shows a few findings about the page on screen, each with a question that opens it. Code computes them from the user's own data, without calling the model.
 
+![Findings and suggested questions when a conversation starts](../media/showcase/full/02-copilot-welcome.webp)
+
 ## Follow-up questions and messages
 
 **What it does:** uses the recent turns of the conversation to understand a follow-up such as *"write Omar a message"*. Facts still come from the data, not from the earlier text. The user copies and sends the message.
-
-![A message written from the conversation](../media/screenshots/s21-memory-message.png)
 
 ## Commands with human approval
 
@@ -72,20 +72,24 @@ When the data shows the symptom but not the cause, the answer says so.
 
 **What it does:** prepares the command with its reason and risk. Nothing is sent until a signed-in person confirms it, and the API checks their permission again.
 
-![A prepared command waiting for a decision](../media/screenshots/s22-approval.png)
+![A prepared command waiting for a decision](../media/showcase/gallery/command-approval.webp)
 
 A reset is not proposed for a ground, residual-current, insulation, over-current or temperature fault, or while a vehicle is charging.
 
-![A reset declined on a protection fault](../media/screenshots/s22-reset-refused.png)
+![A reset declined on a protection fault](../media/showcase/gallery/reset-declined.webp)
 
 ## Arabic
 
 Questions, answers and the interface work in Arabic, right to left. Charger IDs, codes and units stay as written, so they match the equipment.
 
-![The assistant and dashboard in Arabic](../media/screenshots/s24-arabic.png)
+![The assistant and the interface in Arabic](../media/showcase/gallery/arabic.webp)
 
 ## Answer feedback
 
 A reader can mark an answer as helpful or not. The rating is saved with the question, the page and the reader's role, for a person to review. It does not retrain the model.
+
+![A saved rating under an answer](../media/showcase/gallery/answer-feedback.webp)
+
+How the parts fit together, and who built what: [Architecture](ARCHITECTURE.md)
 
 [← Back to the overview](../README.md)

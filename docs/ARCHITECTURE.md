@@ -31,6 +31,20 @@ flowchart TB
 
 ## The showcase environment
 
-In this showcase, a simulator provides the operations API: 182 chargers from four manufacturers at 32 sites, with 30 days of sessions, faults and work orders. A confirmed command is recorded there and does not reach a physical charger.
+The operations API here serves a controlled network dataset: 182 chargers from four manufacturers at 32 sites, with 30 days of sessions, faults and work orders. A confirmed command is recorded there and does not reach a physical charger.
+
+## Who built what
+
+EVDash is a team project. Mahmoud Emad led the AI side and the product experience around it:
+
+- the assistant: data tools, fact sheets, answer checks and safety rules
+- retrieval over vendor documents: fault catalogue, search and citations
+- analysis, management reports and command proposals with human approval
+- evaluation scenarios in English and Arabic
+- the direction of the dashboard, monitor boards and role-based views
+
+The charging backend was developed by a teammate.
+
+[AI features](AI-FEATURES.md) · [Technical retrieval](RAG.md) · [Answer checks](ANSWER-CHECKS.md) · [Gallery](GALLERY.md)
 
 [← Back to the overview](../README.md)

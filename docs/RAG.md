@@ -4,18 +4,13 @@
 
 Vendors describe the same fault in different ways. EVDash brings published fault information into one catalogue and links each answer to its source.
 
-![A vendor code with its published meaning and source](../media/screenshots/s12-exact-code.png)
+![A vendor code with its published meaning and source](../media/showcase/gallery/vendor-code.webp)
 
 ## What is indexed
 
-| Content | Amount |
-|---|---|
-| Searchable passages | 267 |
-| Of these, vendor fault entries | 238, from 9 manufacturers |
-| Of these, inspection procedures from vendor documents | 21 |
-| Of these, passages from Open Charge Alliance documents | 8 |
-| Public documents cited by these passages | 20 |
-| Fault types in the catalogue | 57 |
+- published fault codes from eight manufacturers, with their documented meaning
+- inspection procedures from vendor documents
+- guidance from Open Charge Alliance documents
 
 A passage enters the index only if it has a documented meaning or procedure and a public source.
 
@@ -43,13 +38,13 @@ flowchart TB
 
 If the semantic service is slow or unavailable, keyword search answers alone and the reader is told that the match may be weak.
 
-![A symptom described in plain words, matched to published guidance](../media/screenshots/s13-symptom-search.png)
+![A symptom described in plain words, matched to published guidance](../media/showcase/gallery/symptom-search.webp)
 
 ## Past cases
 
 Closed work orders with a verified repair, and cleared incidents, are read live through the API. The user sees only cases they may open. A case without a recorded repair is labelled that way. At most two cases appear, so they do not push out the documents.
 
-![A past case shown beside the published source](../media/screenshots/s14-past-case.png)
+![What matches an earlier case, and what differs](../media/showcase/gallery/past-case.webp)
 
 ## Rules for citations
 
@@ -58,17 +53,8 @@ Closed work orders with a verified repair, and cleared incidents, are read live 
 - An unknown code is reported as unknown. The assistant does not guess a meaning.
 - A match on a description is presented as a lead, not a diagnosis.
 
-## Validation
+## Limits
 
-The final test uses 24 everyday symptom questions, 14 in English and 10 in Arabic. They were written and fixed without seeing the search or its glossary, and run once on the finished version.
-
-| | Right type first | In the top 3 | English, top 3 | Arabic, top 3 |
-|---|---|---|---|---|
-| Keyword search | 4 of 24 | 8 of 24 | 5 of 14 | 3 of 10 |
-| Hybrid search | 17 of 24 | 20 of 24 | 14 of 14 | 6 of 10 |
-
-Unrelated questions that returned nothing, as they should: 6 of 6.
-
-**Limits.** This is a small internal check, not a benchmark, and it measures retrieval only, not the final answer. It is separate from the questions used during development. The documents are in English, so Arabic questions depend on the glossary and semantic search and remain weaker.
+Search quality is checked internally with everyday symptom questions, separate from the ones used during development. The vendor documents are in English, so Arabic symptom questions are the weaker case. A match on a description is always shown as a lead, not a diagnosis.
 
 [← Back to the overview](../README.md)
