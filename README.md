@@ -8,9 +8,9 @@ Charging networks mix many vendors, each with its own cryptic fault codes. Fault
 
 <a id="film"></a>
 
-[![Watch the EVDash film](media/screenshots/film-thumbnail.png)](media/videos/evdash-film.mp4)
+![EVDash film: diagnosis, cited documents, reports and human approval](media/videos/evdash-film.webp)
 
-[Watch the film (MP4, 70 seconds)](media/videos/evdash-film.mp4)
+*A 70-second tour, edited.* [Download it in full quality (MP4, 8 MB)](https://github.com/mahmoud-emad-dev/EV-dash/raw/main/media/videos/evdash-film.mp4)
 
 ## Diagnosis: from a fault code to a likely cause
 

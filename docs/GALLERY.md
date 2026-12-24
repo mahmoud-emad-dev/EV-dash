@@ -180,6 +180,8 @@ Select an image to open it at full size. All screens use simulated data.
 
 ## Film
 
-[Watch the EVDash film (MP4, 70 seconds)](../media/videos/evdash-film.mp4)
+![EVDash film](../media/videos/evdash-film.webp)
+
+*A 70-second tour, edited.* [Download it in full quality (MP4, 8 MB)](https://github.com/mahmoud-emad-dev/EV-dash/raw/main/media/videos/evdash-film.mp4)
 
 [← Back to the overview](../README.md)
