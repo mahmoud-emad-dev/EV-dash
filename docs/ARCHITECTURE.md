@@ -2,38 +2,35 @@
 
 [← Back to the overview](../README.md)
 
-A high-level view of the product. Internal details are left out because the source code is private.
+A high-level view. The source code is private, so internal details are left out.
 
 ```mermaid
 flowchart TB
-    CH[Chargers<br/>OCPP 1.6J] <--> CS[Charging backend]
-    CS --> DB[(Operations data)]
-    DB --> API[Operations API<br/>roles and access]
-    API --> UI[Web app<br/>English and Arabic]
+    CH[Chargers<br/>OCPP 1.6] <--> CS[Charging backend]
+    CS <--> API[Operations API<br/>roles and access]
+    API <--> DB[(PostgreSQL)]
+    API <--> UI[Web app]
     API -- read only --> AS[AI assistant]
-    KB[(Fault catalogue<br/>and vendor documents)] --> AS
+    KB[(Fault catalogue)] --> AS
     AS --> UI
-    UI -- approved commands --> API
-    API --> CS
 ```
 
 | Part | Responsibility |
 |---|---|
-| **Charging backend** | Communicates with chargers over OCPP 1.6J. Developed by a teammate |
-| **Operations data** | Status, sessions, telemetry and faults, shared by every screen and answer |
-| **Operations API** | Serves the web app and applies each user's role and scope |
-| **AI assistant** | Reads data and manuals, writes checked answers and prepares commands |
-| **Web app** | Dashboard, monitor boards, reports and the assistant panel |
+| **Charging backend** | Communicates with chargers over OCPP 1.6. Developed by a teammate |
+| **Operations API** | Serves status, sessions, incidents and reports, and applies each user's role and sites |
+| **AI assistant** | A Python service. Reads data and documents, writes checked answers and prepares commands |
+| **Web app** | Next.js and React: dashboard, monitor boards, reports and the assistant, in English and Arabic |
 
 ## Decisions that matter
 
-- **The assistant cannot send a command.** A signed-in person approves it, and the operations API checks their permission.
-- **Access comes before the model.** Data outside the user's scope is never placed in the prompt.
+- **The assistant cannot send a command.** It returns a proposal. The web app sends it only after a person confirms, and the API checks their permission.
+- **The assistant has no access of its own.** It reads with the user's sign-in, so it sees what they may see.
 - **The product works without the model.** If the model is unavailable, code writes the answer from the same facts.
-- **Unknown is not healthy.** A charger that has not reported is shown as unknown, not as available.
+- **Unknown is not healthy.** A charger that has stopped reporting is counted as unknown time, not as available.
 
 ## The showcase environment
 
-A simulator with the same API replaces the charging backend and database: 182 chargers from four manufacturers at 32 sites, with 30 days of sessions and faults. It supplies every screen in this repository.
+In this showcase, a simulator provides the operations API: 182 chargers from four manufacturers at 32 sites, with 30 days of sessions, faults and work orders. A confirmed command is recorded there and does not reach a physical charger.
 
 [← Back to the overview](../README.md)

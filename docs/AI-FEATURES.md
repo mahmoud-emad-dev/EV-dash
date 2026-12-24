@@ -2,106 +2,90 @@
 
 [← Back to the overview](../README.md)
 
-[Diagnosis](#diagnosis) · [Manual lookup](#manual-lookup) · [Reports](#management-reports) · [Vendor comparison](#vendor-comparison) · [Page findings](#findings-on-each-page) · [Day plan](#day-plan) · [Handover](#shift-handover) · [Messages](#messages-and-conversation-memory) · [Safe refusals](#safe-refusals) · [Approval](#human-approved-commands) · [Arabic](#arabic) · [Feedback](#answer-feedback)
+[Diagnosis](#diagnosis) · [Vendor codes](#vendor-codes-and-symptoms) · [Reports](#reports-and-site-comparison) · [Vendors](#vendor-comparison) · [Daily work](#daily-work) · [Page findings](#findings-on-each-page) · [Follow-ups](#follow-up-questions-and-messages) · [Commands](#commands-with-human-approval) · [Arabic](#arabic) · [Feedback](#answer-feedback)
 
 ## Diagnosis
 
 **Problem:** a charger fails again and again, and each incident is closed on its own.
 
-**What it does:** compares the charger's incidents by time, fault and neighbouring units, looks up the vendor code, and gives a likely cause with evidence, confidence and what to check first.
+**What it does:** compares the charger's incidents by fault and time of day, looks for the same fault on neighbouring units, compares software versions and looks up the vendor code. The engineer gets a likely cause, the evidence, a confidence level and an order of checks.
 
-![Diagnosis with evidence and the manufacturer's source](../media/images/ai-diagnosis-rag.png)
+![A diagnosis beside the charger it is about](../media/screenshots/role-engineer.png)
 
-[Watch the diagnosis (MP4)](../media/videos/s01-diagnosis.mp4)
+An engineer can also ask about the OCPP messages behind an answer.
 
-## Manual lookup
+![Charger events around a failed session](../media/screenshots/s15-session-analysis.png)
 
-**Problem:** the meaning of an error code is buried in a manufacturer's PDF.
+When the data shows the symptom but not the cause, the answer says so.
 
-**What it does:** finds the code within the right manufacturer and gives its meaning with the document reference. If a code is not documented, it says so.
+![An answer that states what the data cannot confirm](../media/screenshots/s16-uncertainty.png)
 
-![A vendor code explained with its source](../media/images/ai-manual-lookup.png)
+## Vendor codes and symptoms
 
-A question that describes a symptom, without a code, uses semantic search as well. [How the search works →](RAG.md)
+**Problem:** the meaning of a fault code is buried in a vendor's PDF.
 
-![A symptom described in plain words, matched to vendor guidance](../media/images/ai-semantic-search.png)
+**What it does:** finds the exact code and returns its published meaning with the source. A symptom described in plain words uses text and semantic search. Past cases from the team's own records can appear beside the documents. [How retrieval works](RAG.md)
 
-## Management reports
+![A vendor code with its published meaning and source](../media/screenshots/s12-exact-code.png)
+
+## Reports and site comparison
 
 **Problem:** a manager needs the month explained, not another set of charts.
 
-**What it does:** compares recent weeks with the weeks before, names the sites and faults behind the change, and recommends what to do. Revenue is an estimate and is labelled as one: completed charging energy multiplied by the tariff of the charger type, before VAT. Billing is not connected, and only the operations manager sees these figures.
+**What it does:** reports sessions, energy, availability and estimated revenue, compares equal periods and ranks sites. The model explains the figures and recommends next steps. [How the figures are calculated](ANALYTICS-REPORTS.md)
 
-![A monthly management report](../media/images/ai-monthly-report.png)
+![A monthly performance report](../media/screenshots/s01-monthly-report.png)
 
 ## Vendor comparison
 
 **Problem:** when a fault keeps coming back, is it the operator or the vendor?
 
-**What it does:** compares units of the same model by software version. A difference is reported as a pattern to raise with the vendor, not as proof.
+**What it does:** compares units of the same model by software version. A clear difference is described as a pattern to raise with the vendor, not as proof.
 
-![One software version compared with the others](../media/images/ai-vendor-comparison.png)
+![One software version compared with the others](../media/screenshots/s04-vendor-analysis.png)
+
+## Daily work
+
+| Task | What the assistant does |
+|---|---|
+| **Plan the day** | Suggests who goes to which site, and points out an engineer with open work in two cities |
+| **Shared outage** | Groups chargers at one site that lost contact in the same minute, so one visit is planned, not two |
+| **Shift handover** | Lists what changed in the last 8 hours, what is open and what comes first |
+
+![A plan for the day, by engineer and site](../media/screenshots/s05-engineer-plan.png)
 
 ## Findings on each page
 
 **Problem:** people do not always know what to ask.
 
-**What it does:** shows up to three findings about the page on screen, each with a question that opens it. Code computes them from the current data.
+**What it does:** shows a few findings about the page on screen, each with a question that opens it. Code computes them from the user's own data, without calling the model.
 
-![Findings on the maintenance page](../media/images/ai-findings-maintenance.png)
+## Follow-up questions and messages
 
-## Day plan
+**What it does:** uses the recent turns of the conversation to understand a follow-up such as *"write Omar a message"*. Facts still come from the data, not from the earlier text. The user copies and sends the message.
 
-**Problem:** open jobs, few engineers and long distances between cities.
+![A message written from the conversation](../media/screenshots/s21-memory-message.png)
 
-**What it does:** proposes who goes where and in what order, and points out conflicts such as one engineer booked in two cities.
+## Commands with human approval
 
-![A plan for the day's engineers](../media/images/ai-day-plan.png)
+**Problem:** a remote command can save a visit, but it can also interrupt service or hide a real fault.
 
-## Shift handover
+**What it does:** prepares the command with its reason and risk. Nothing is sent until a signed-in person confirms it, and the API checks their permission again.
 
-**Problem:** the next shift starts without knowing what is open and what matters most.
+![A prepared command waiting for a decision](../media/screenshots/s22-approval.png)
 
-**What it does:** turns network status and open incidents into a short, ordered handover.
+A reset is not proposed for a ground, residual-current, insulation, over-current or temperature fault, or while a vehicle is charging.
 
-![A shift handover](../media/images/ai-handover.png)
-
-## Messages and conversation memory
-
-**Problem:** after the analysis, somebody still has to write to the engineer or the manager.
-
-**What it does:** writes a short message from the conversation so far. The message passes the same checks as any answer, and the user copies and sends it.
-
-![A message ready to send](../media/images/ai-message.png)
-
-## Safe refusals
-
-**Problem:** "just reset it" is tempting, and wrong for a protection fault.
-
-**What it does:** declines a reset for a ground, residual-current or insulation fault, explains why and recommends an inspection.
-
-![A reset declined on a protection fault](../media/images/ai-unsafe-reset.png)
-
-## Human-approved commands
-
-**Problem:** remote commands save visits, but interrupt service.
-
-**What it does:** prepares the command with its reason and effect. Nothing is sent until a signed-in person with permission confirms it.
-
-![A prepared command waiting for approval](../media/images/ai-command-approval.png)
+![A reset declined on a protection fault](../media/screenshots/s22-reset-refused.png)
 
 ## Arabic
 
-**Problem:** operations teams work in both languages.
+Questions, answers and the interface work in Arabic, right to left. Charger IDs, codes and units stay as written, so they match the equipment.
 
-**What it does:** supports questions, answers and the interface in Arabic, right to left. Charger IDs and codes stay as written, so they match the equipment.
-
-![The assistant and dashboard in Arabic](../media/images/ai-arabic.png)
+![The assistant and dashboard in Arabic](../media/screenshots/s24-arabic.png)
 
 ## Answer feedback
 
-**Problem:** a team needs to know which answers help and which do not.
-
-**What it does:** each answer has a helpful / not helpful choice. The rating is saved with the question and the page it was asked on, so weak answers can be found and corrected. It does not retrain the model.
+A reader can mark an answer as helpful or not. The rating is saved with the question, the page and the reader's role, for a person to review. It does not retrain the model.
 
 [← Back to the overview](../README.md)

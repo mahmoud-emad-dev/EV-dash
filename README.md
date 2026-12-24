@@ -1,98 +1,106 @@
-# EVDash
+# EVDash: EV Charging Operations & Intelligence Platform
 
-**An operations dashboard for EV charging networks, with an AI assistant that explains faults, cites the manufacturer's manual and prepares the next step for a person to approve.**
+*Product & Engineering Showcase*
 
-[Film](#film) · [AI features](docs/AI-FEATURES.md) · [RAG](docs/RAG.md) · [Architecture](docs/ARCHITECTURE.md) · [Gallery](docs/GALLERY.md)
+**Applied AI for charging operations: fault diagnosis, cited vendor documents and management reports, with code checking what the model writes.**
+
+Charging networks mix many vendors, each with its own cryptic fault codes. Faults are often closed one by one, and a wrong guess can mean hours of driving to a site. EVDash helps the team see the pattern first.
 
 <a id="film"></a>
 
-[![Watch EVDash diagnose a repeated charger fault](media/images/film-thumbnail.jpg)](media/videos/s01-diagnosis.mp4)
+[![Watch the EVDash film](media/screenshots/film-thumbnail.png)](media/videos/evdash-film.mp4)
 
-[Watch the film (MP4, 46 seconds)](media/videos/s01-diagnosis.mp4)
+[Watch the film (MP4, 70 seconds)](media/videos/evdash-film.mp4)
 
-## One product, four roles
+## Diagnosis: from a fault code to a likely cause
+
+*"Why does this one keep failing?"* The assistant compares the charger's events, earlier faults, neighbouring units and software version. It gives a likely cause, a confidence level limited by the evidence, and what to check first.
+
+[![A repeated fault explained with charger events and the vendor document](media/screenshots/s11-diagnosis-copilot.png)](media/screenshots/s11-diagnosis-copilot.png)
+
+## Hybrid retrieval with sources you can open
+
+```mermaid
+flowchart TB
+    Q[Question] --> E{Fault code<br/>given?}
+    E -- yes --> X[Exact match]
+    E -- no --> H[BM25 + semantic search<br/>combined ranking]
+    X --> C[Passages with sources]
+    H --> C
+```
+
+The index holds 267 passages from 20 public documents. An unknown code is reported as unknown, not guessed.
+
+[![A symptom described in plain words, matched to published guidance](media/screenshots/s13-symptom-search.png)](media/screenshots/s13-symptom-search.png)
+
+| 24 new everyday questions, right fault type in the top 3 | Result |
+|---|---|
+| Keyword search | 8 of 24 |
+| Hybrid search | 20 of 24 |
+
+A small blind check: the questions were written without seeing the search. Arabic is the weaker language. [Method and limits](docs/RAG.md#validation)
+
+## Analytics: code calculates, the model explains
+
+Equal periods, estimated revenue, downtime and site ranking are computed before the model is called. [How each figure is calculated](docs/ANALYTICS-REPORTS.md)
+
+[![A monthly performance report with estimated revenue and recommendations](media/screenshots/s01-monthly-report.png)](media/screenshots/s01-monthly-report.png)
+
+## One assistant, four roles
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="media/images/role-manager.png"><img src="media/images/role-manager.png" width="100%" alt="Operations Manager: monthly performance and recommendations"></a><br>
-      <b>Operations Manager</b><br>Performance, repeated faults and site comparison
+      <a href="media/screenshots/role-manager.png"><img src="media/screenshots/role-manager.png" width="100%" alt="Operations Manager: Network performance, estimated revenue, sites and vendors"></a><br>
+      <b>Operations Manager</b><br>Network performance, estimated revenue, sites and vendors
     </td>
     <td width="50%" valign="top">
-      <a href="media/images/role-employee.png"><img src="media/images/role-employee.png" width="100%" alt="Operations Employee: network status and incident priorities"></a><br>
-      <b>Operations Employee</b><br>Network status, priorities and shift handover
+      <a href="media/screenshots/role-employee.png"><img src="media/screenshots/role-employee.png" width="100%" alt="Operations Employee: What is open, what comes first, what to hand over"></a><br>
+      <b>Operations Employee</b><br>What is open, what comes first, what to hand over
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="media/images/role-engineer.png"><img src="media/images/role-engineer.png" width="100%" alt="Maintenance Engineer: charger diagnosis with evidence"></a><br>
-      <b>Maintenance Engineer</b><br>Diagnosis from charger events, history and manuals
+      <a href="media/screenshots/role-engineer.png"><img src="media/screenshots/role-engineer.png" width="100%" alt="Maintenance Engineer: Charger events, history and the vendor document"></a><br>
+      <b>Maintenance Engineer</b><br>Charger events, history and the vendor document
     </td>
     <td width="50%" valign="top">
-      <a href="media/images/role-client.png"><img src="media/images/role-client.png" width="100%" alt="Client Portal: the client's own sites"></a><br>
-      <b>Client Portal</b><br>Availability, charging activity and energy at their own sites
+      <a href="media/screenshots/role-client.png"><img src="media/screenshots/role-client.png" width="100%" alt="Client: Status and use of their own sites, nothing else"></a><br>
+      <b>Client</b><br>Status and use of their own sites, nothing else
     </td>
   </tr>
 </table>
 
-## Diagnosis with a source you can open
+## Checked answers, human decisions
 
-*"why does this one keep failing"* The answer connects the charger's fault history with its neighbours and cites the manufacturer's document.
+- **Numbers and charger IDs** must exist in the fact sheet.
+- **Confidence** cannot exceed the limit set by the evidence.
+- **Resets** are not proposed for protection faults such as ground or residual current.
+- **A rejected answer** is corrected once. After that, code writes it from the same facts.
+- **Commands** are only prepared. A person with permission confirms them.
 
-[![A repeated fault explained, with the manufacturer's document as its source](media/images/ai-diagnosis-rag.png)](media/images/ai-diagnosis-rag.png)
-
-## Ask for the report, then ask about it
-
-Availability, energy, sessions and repeated faults, compared over time and followed by recommendations.
-
-[![A monthly management report written from the network's data](media/images/ai-monthly-report.png)](media/images/ai-monthly-report.png)
-
-## Engineering highlights
-
-| | |
-|---|---|
-| **Hybrid retrieval (RAG)** | Exact vendor code, BM25 text search and semantic embeddings, over 267 passages with vendor fault codes from 9 manufacturers |
-| **Code computes, the model explains** | Code reads the data and builds a fact sheet. The model writes only from that sheet |
-| **Model answers are checked** | Code checks numbers, charger IDs, sources, confidence and safety rules. Access is enforced before the model runs |
-| **Findings on each page** | What needs attention here, each with a question that opens it |
-| **Planning** | Who goes where today, including an engineer booked in two cities |
-| **Conversation memory** | *"ok write omar a message"* works without repeating the context |
-| **Answer feedback** | Readers mark an answer as helpful or not, and the rating is saved with its question for review |
-| **English and Arabic** | Questions, answers and a right-to-left interface |
-| **Human-approved actions** | The assistant prepares a command. A signed-in person decides whether to send it |
-
-```mermaid
-flowchart LR
-    Q[Question and page] --> P[Access check]
-    P --> D[Operations data]
-    P --> K[Hybrid search<br/>in manuals]
-    D --> F[Fact sheet]
-    K --> F
-    F --> M[Model writes]
-    M --> C[Checks]
-    C --> A[Answer<br/>with sources]
-```
-
-**Built with:** Next.js, React, TypeScript, Python, Node.js, PostgreSQL, OCPP 1.6J
+**20 of 20 internal regression scenarios passed**, in English and Arabic. [Checks and evaluation](docs/ANSWER-CHECKS.md)
 
 ## My contribution
 
 EVDash is a team project. I led the AI side and the product experience around it:
 
 - the assistant: data tools, fact sheets, answer checks and safety rules
-- the retrieval system: fault catalogue, vendor code mapping, search and citations
-- AI analysis, management reports and command proposals with human approval
+- retrieval over vendor documents: fault catalogue, search and citations
+- analysis, management reports and command proposals with human approval
 - evaluation scenarios in English and Arabic
 - the direction of the dashboard, monitor boards and role-based views
 
-A teammate developed the charging backend and its work with real charger data.
+The charging backend was developed by a teammate.
 
 **Mahmoud Emad** · [GitHub](https://github.com/mahmoud-emad-dev)
 
-## Explore
+**Built with:** Next.js, React, TypeScript, Python, Node.js, PostgreSQL, OCPP 1.6
 
-[AI features](docs/AI-FEATURES.md) · [RAG](docs/RAG.md) · [Answer checks and evaluation](docs/ANSWER-CHECKS.md) · [Roles](docs/ROLES.md) · [Architecture](docs/ARCHITECTURE.md) · [Full gallery](docs/GALLERY.md)
+## Documentation
+
+[AI features](docs/AI-FEATURES.md) · [Retrieval](docs/RAG.md) · [Analytics and reports](docs/ANALYTICS-REPORTS.md) · [Answer checks](docs/ANSWER-CHECKS.md) · [Roles](docs/ROLES.md) · [Architecture](docs/ARCHITECTURE.md) · [Gallery](docs/GALLERY.md)
 
 ---
 
-**About this Product & Engineering Showcase.** The screens use controlled showcase data from a simulated network of 182 chargers at 32 sites. The assistant passed 20 of 20 internal regression scenarios covering diagnosis, manual lookup, reports, command proposals, unsafe requests and access limits; this is not an independent benchmark. Semantic retrieval was checked separately: on 12 everyday questions, hybrid search placed the right fault type in its top 3 for 7, against 3 for keyword search alone; Arabic is the weaker language. The source code is private.
+**About the data.** The network shown here is simulated: 182 chargers at 32 sites in Saudi Arabia, with 30 days of activity. Vendor meanings come from public documents. Approved commands are recorded in this environment and do not reach a physical charger. The test results are from our own small sets, not an independent benchmark. The source code is private. See [NOTICE](NOTICE.md).

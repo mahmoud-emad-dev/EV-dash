@@ -2,44 +2,56 @@
 
 [← Back to the overview](../README.md)
 
-A language model writes well, but it can invent a number or sound too certain. EVDash splits the job: **code finds the facts, the model explains them, and code checks the result.**
+A language model writes well, but it can invent a number or sound too certain. EVDash splits the work: **code finds the facts, the model explains them, and code checks the result.**
 
-## The checks
+![An answer with the evidence and sources behind it](../media/screenshots/s23-answer-check.png)
 
-| Check | What it prevents |
+## What is checked
+
+| Check | What it stops |
 |---|---|
-| **Numbers** | A number that is not in the fact sheet |
-| **Sites and chargers** | An unknown charger ID, or one site's percentage given to another |
-| **Sources** | A citation to a document that was not retrieved |
-| **Confidence** | A level higher than the evidence allows. Code sets the limit |
+| **Numbers** | A number that is not in the fact sheet. Rounding and simple unit changes are allowed |
+| **Chargers** | A charger ID that is not in the fact sheet |
+| **Sites** | One site's percentage given to another site |
+| **Direction** | In reports, a measure described as rising when it fell, or the other way round |
+| **Sources** | A source that was not retrieved. It is removed from the answer |
+| **Confidence** | A level higher than the evidence allows |
 | **Safety** | A reset advised for a protection fault, or a claim that an action was carried out |
-| **Access** | Information about sites outside the user's scope |
+| **Status** | A claim that all is normal while chargers are faulted or offline |
 
-If an answer fails, the model gets one chance to correct it. After that, code writes the answer from the same facts.
+A rejected answer goes back to the model once with the reason. If it fails again, or the model is unavailable, code writes the answer from the same facts. When an answer appears step by step, each part is checked before it is shown.
 
-![A reset declined on a protection fault, with the reason](../media/images/ai-unsafe-reset.png)
+Exact code lookups, refused commands and requests for items outside the user's access are answered by code, without the model.
 
-## Evidence decides the wording
+## Access comes before the check
 
-| What the data shows | What the assistant may conclude |
+The assistant reads through the operations API with the signed-in user's own permissions. Data outside their sites is not in the fact sheet, so the model cannot reveal it.
+
+![A request outside the client's own sites](../media/screenshots/s19-scope.png)
+
+## Evidence sets the confidence
+
+| What the data shows | Highest confidence |
 |---|---|
-| The same fault, at the same hour, on neighbouring chargers | A shared cause at the site is likely |
-| Two chargers lose contact in the same minute | One network or power problem at the site: one visit, not two |
-| One software version fails much more often than the others | A pattern to raise with the vendor, not proof |
-| A protection fault that no longer clears | Keep the unit out of service and inspect it; no reset |
+| A symptom, but no documented code or shared pattern | Low |
+| One software version fails much more often than the others | Medium |
+| A documented vendor code | Medium, or high after three or more repeats |
+| Chargers at one site lose contact within minutes of each other | High, for a shared network or power problem |
+| Very weak mobile signal before one charger loses contact | High, for a signal problem |
 
-## Evaluation summary
+![An answer that states what the data cannot confirm](../media/screenshots/s16-uncertainty.png)
+
+## Evaluation
 
 **20 of 20 regression scenarios passed**, in English and Arabic. They cover:
 
-- diagnosis and manual lookup
-- reports
-- command proposals
-- unsafe requests
+- diagnosis and vendor code lookup
+- reports, compared with figures read again from the API
+- command proposals and unsafe requests
 - questions outside the user's access
 
-No command was sent during the run.
+The run also confirms that no command was sent. Some scenarios are answered by code alone, as described above.
 
-This is an internal set, used while building the assistant and run on simulated data. It is not an independent benchmark, and it does not measure accuracy on a real network. Semantic retrieval has [its own check](RAG.md#validation).
+**Limits.** This is an internal set, used while building the assistant and run on simulated data. It is not an independent benchmark and does not measure accuracy on a real network. The checks stop unsupported numbers and unsafe advice. They cannot prove that every sentence is the best reading of the facts, which is why sources and evidence are shown. Retrieval has [its own check](RAG.md#validation).
 
 [← Back to the overview](../README.md)

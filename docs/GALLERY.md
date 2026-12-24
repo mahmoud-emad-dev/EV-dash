@@ -4,18 +4,30 @@
 
 Select an image to open it at full size. All screens use simulated data.
 
-[Roles](#roles) · [Diagnosis and retrieval](#diagnosis-and-retrieval) · [Reports and daily work](#reports-and-daily-work) · [Safety and language](#safety-and-language) · [Dashboard](#dashboard) · [Monitor boards](#monitor-boards) · [Videos](#videos)
+[Roles](#roles) · [Diagnosis and retrieval](#diagnosis-and-retrieval) · [Reports and analysis](#reports-and-analysis) · [Daily operations](#daily-operations) · [Safety, access and language](#safety-access-and-language) · [Dashboard and monitor boards](#dashboard-and-monitor-boards) · [Film](#film)
 
 ## Roles
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="../media/images/role-manager.png"><img src="../media/images/role-manager.png" width="100%" alt="Operations Manager: Monthly performance and recommendations"></a><br><b>Operations Manager</b><br>Monthly performance and recommendations</td>
-    <td width="50%" valign="top"><a href="../media/images/role-employee.png"><img src="../media/images/role-employee.png" width="100%" alt="Operations Employee: Network status and priorities"></a><br><b>Operations Employee</b><br>Network status and priorities</td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/role-manager.png"><img src="../media/screenshots/role-manager.png" width="100%" alt="Operations Manager: Performance and priorities"></a><br>
+      <b>Operations Manager</b><br>Performance and priorities
+    </td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/role-employee.png"><img src="../media/screenshots/role-employee.png" width="100%" alt="Operations Employee: Open incidents and handover"></a><br>
+      <b>Operations Employee</b><br>Open incidents and handover
+    </td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="../media/images/role-engineer.png"><img src="../media/images/role-engineer.png" width="100%" alt="Maintenance Engineer: Charger diagnosis"></a><br><b>Maintenance Engineer</b><br>Charger diagnosis</td>
-    <td width="50%" valign="top"><a href="../media/images/role-client.png"><img src="../media/images/role-client.png" width="100%" alt="Client Portal: The client's own sites"></a><br><b>Client Portal</b><br>The client's own sites</td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/role-engineer.png"><img src="../media/screenshots/role-engineer.png" width="100%" alt="Maintenance Engineer: Diagnosis and vendor documents"></a><br>
+      <b>Maintenance Engineer</b><br>Diagnosis and vendor documents
+    </td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/role-client.png"><img src="../media/screenshots/role-client.png" width="100%" alt="Client: Their own sites"></a><br>
+      <b>Client</b><br>Their own sites
+    </td>
   </tr>
 </table>
 
@@ -23,79 +35,151 @@ Select an image to open it at full size. All screens use simulated data.
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="../media/images/ai-diagnosis-rag.png"><img src="../media/images/ai-diagnosis-rag.png" width="100%" alt="Diagnosis with a source: Evidence and the manufacturer's document"></a><br><b>Diagnosis with a source</b><br>Evidence and the manufacturer's document</td>
-    <td width="50%" valign="top"><a href="../media/images/ai-manual-lookup.png"><img src="../media/images/ai-manual-lookup.png" width="100%" alt="Manual lookup: A vendor code and its documented meaning"></a><br><b>Manual lookup</b><br>A vendor code and its documented meaning</td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/s11-diagnosis-copilot.png"><img src="../media/screenshots/s11-diagnosis-copilot.png" width="100%" alt="Diagnosis on the full page: Evidence, checks and sources"></a><br>
+      <b>Diagnosis on the full page</b><br>Evidence, checks and sources
+    </td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/s12-exact-code.png"><img src="../media/screenshots/s12-exact-code.png" width="100%" alt="Exact vendor code: Its published meaning and source"></a><br>
+      <b>Exact vendor code</b><br>Its published meaning and source
+    </td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="../media/images/ai-semantic-search.png"><img src="../media/images/ai-semantic-search.png" width="100%" alt="Semantic search: A symptom described in plain words"></a><br><b>Semantic search</b><br>A symptom described in plain words</td>
-    <td width="50%" valign="top"><a href="../media/images/ai-vendor-comparison.png"><img src="../media/images/ai-vendor-comparison.png" width="100%" alt="Vendor comparison: Software versions compared"></a><br><b>Vendor comparison</b><br>Software versions compared</td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/s13-symptom-search.png"><img src="../media/screenshots/s13-symptom-search.png" width="100%" alt="Symptom search: A problem described in plain words"></a><br>
+      <b>Symptom search</b><br>A problem described in plain words
+    </td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/s14-past-case.png"><img src="../media/screenshots/s14-past-case.png" width="100%" alt="Past case: An earlier case beside the published source"></a><br>
+      <b>Past case</b><br>An earlier case beside the published source
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/s15-session-analysis.png"><img src="../media/screenshots/s15-session-analysis.png" width="100%" alt="Session analysis: Charger events around a failed session"></a><br>
+      <b>Session analysis</b><br>Charger events around a failed session
+    </td>
   </tr>
 </table>
+
+## Reports and analysis
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="../media/images/s01-diagnosis-primary.png"><img src="../media/images/s01-diagnosis-primary.png" width="100%" alt="The answer beside the charger it is about"></a><br><b>The answer, beside the charger</b><br>Likely cause and evidence</td>
-    <td width="50%" valign="top"><a href="../media/images/s01-diagnosis-copilot.png"><img src="../media/images/s01-diagnosis-copilot.png" width="100%" alt="The same diagnosis on the full page with its OCPP evidence table"></a><br><b>The same diagnosis, full page</b><br>With the OCPP messages behind it</td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/s01-monthly-report.png"><img src="../media/screenshots/s01-monthly-report.png" width="100%" alt="Monthly report: Performance, estimated revenue and next steps"></a><br>
+      <b>Monthly report</b><br>Performance, estimated revenue and next steps
+    </td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/s02-comparison.png"><img src="../media/screenshots/s02-comparison.png" width="100%" alt="Period comparison: Two equal periods side by side"></a><br>
+      <b>Period comparison</b><br>Two equal periods side by side
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/s03-site-ranking.png"><img src="../media/screenshots/s03-site-ranking.png" width="100%" alt="Site ranking: Availability and estimated revenue by site"></a><br>
+      <b>Site ranking</b><br>Availability and estimated revenue by site
+    </td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/s04-vendor-analysis.png"><img src="../media/screenshots/s04-vendor-analysis.png" width="100%" alt="Vendor comparison: Repeated faults by model and software version"></a><br>
+      <b>Vendor comparison</b><br>Repeated faults by model and software version
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/s06-executive-briefing.png"><img src="../media/screenshots/s06-executive-briefing.png" width="100%" alt="Executive briefing: A short text for a director"></a><br>
+      <b>Executive briefing</b><br>A short text for a director
+    </td>
   </tr>
 </table>
 
-## Reports and daily work
+## Daily operations
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="../media/images/ai-monthly-report.png"><img src="../media/images/ai-monthly-report.png" width="100%" alt="Monthly report: Performance, causes and recommendations"></a><br><b>Monthly report</b><br>Performance, causes and recommendations</td>
-    <td width="50%" valign="top"><a href="../media/images/ai-day-plan.png"><img src="../media/images/ai-day-plan.png" width="100%" alt="Day plan: Who goes where today"></a><br><b>Day plan</b><br>Who goes where today</td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/s05-engineer-plan.png"><img src="../media/screenshots/s05-engineer-plan.png" width="100%" alt="Engineer plan: Who goes where today"></a><br>
+      <b>Engineer plan</b><br>Who goes where today
+    </td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/s08-handover.png"><img src="../media/screenshots/s08-handover.png" width="100%" alt="Shift handover: What the next shift needs to know"></a><br>
+      <b>Shift handover</b><br>What the next shift needs to know
+    </td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="../media/images/ai-handover.png"><img src="../media/images/ai-handover.png" width="100%" alt="Shift handover: What the next shift needs to know"></a><br><b>Shift handover</b><br>What the next shift needs to know</td>
-    <td width="50%" valign="top"><a href="../media/images/ai-message.png"><img src="../media/images/ai-message.png" width="100%" alt="Message: Written from the conversation, ready to send"></a><br><b>Message</b><br>Written from the conversation, ready to send</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><a href="../media/images/ai-findings-maintenance.png"><img src="../media/images/ai-findings-maintenance.png" width="100%" alt="Page findings: What needs attention in maintenance"></a><br><b>Page findings</b><br>What needs attention in maintenance</td>
-    <td width="50%" valign="top"><a href="../media/images/ai-copilot-start.png"><img src="../media/images/ai-copilot-start.png" width="100%" alt="AI Copilot: The full-page assistant"></a><br><b>AI Copilot</b><br>The full-page assistant</td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/s09-outage.png"><img src="../media/screenshots/s09-outage.png" width="100%" alt="Shared outage: Chargers that lost contact together"></a><br>
+      <b>Shared outage</b><br>Chargers that lost contact together
+    </td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/s21-memory-message.png"><img src="../media/screenshots/s21-memory-message.png" width="100%" alt="Message to an engineer: Written from the conversation"></a><br>
+      <b>Message to an engineer</b><br>Written from the conversation
+    </td>
   </tr>
 </table>
 
-## Safety and language
+## Safety, access and language
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="../media/images/ai-unsafe-reset.png"><img src="../media/images/ai-unsafe-reset.png" width="100%" alt="Unsafe reset declined: The reason and a safer next step"></a><br><b>Unsafe reset declined</b><br>The reason and a safer next step</td>
-    <td width="50%" valign="top"><a href="../media/images/ai-command-approval.png"><img src="../media/images/ai-command-approval.png" width="100%" alt="Command approval: Prepared by the assistant, decided by a person"></a><br><b>Command approval</b><br>Prepared by the assistant, decided by a person</td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/s22-reset-refused.png"><img src="../media/screenshots/s22-reset-refused.png" width="100%" alt="Reset declined: The reason and a safer next step"></a><br>
+      <b>Reset declined</b><br>The reason and a safer next step
+    </td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/s22-approval.png"><img src="../media/screenshots/s22-approval.png" width="100%" alt="Human approval: A prepared command waiting for a decision"></a><br>
+      <b>Human approval</b><br>A prepared command waiting for a decision
+    </td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="../media/images/ai-arabic.png"><img src="../media/images/ai-arabic.png" width="100%" alt="Arabic: Right-to-left interface and answers"></a><br><b>Arabic</b><br>Right-to-left interface and answers</td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/s16-uncertainty.png"><img src="../media/screenshots/s16-uncertainty.png" width="100%" alt="Not enough evidence: What the data cannot confirm"></a><br>
+      <b>Not enough evidence</b><br>What the data cannot confirm
+    </td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/s23-answer-check.png"><img src="../media/screenshots/s23-answer-check.png" width="100%" alt="Behind the answer: The evidence and sources used"></a><br>
+      <b>Behind the answer</b><br>The evidence and sources used
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/s19-scope.png"><img src="../media/screenshots/s19-scope.png" width="100%" alt="Access limits: A client asks about other sites"></a><br>
+      <b>Access limits</b><br>A client asks about other sites
+    </td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/s24-arabic.png"><img src="../media/screenshots/s24-arabic.png" width="100%" alt="Arabic: Right-to-left interface and answers"></a><br>
+      <b>Arabic</b><br>Right-to-left interface and answers
+    </td>
   </tr>
 </table>
 
-## Dashboard
+## Dashboard and monitor boards
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="../media/images/dashboard.png"><img src="../media/images/dashboard.png" width="100%" alt="Overview: Availability, energy and open incidents"></a><br><b>Overview</b><br>Availability, energy and open incidents</td>
-    <td width="50%" valign="top"><a href="../media/images/sites-map.png"><img src="../media/images/sites-map.png" width="100%" alt="Sites and map: Every location by status"></a><br><b>Sites and map</b><br>Every location by status</td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/page-dashboard.png"><img src="../media/screenshots/page-dashboard.png" width="100%" alt="Overview: Availability, energy and open incidents"></a><br>
+      <b>Overview</b><br>Availability, energy and open incidents
+    </td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/page-dashboard-dark.png"><img src="../media/screenshots/page-dashboard-dark.png" width="100%" alt="Dark theme: The same overview, dark"></a><br>
+      <b>Dark theme</b><br>The same overview, dark
+    </td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="../media/images/incidents.png"><img src="../media/images/incidents.png" width="100%" alt="Incidents: Faults ranked by urgency"></a><br><b>Incidents</b><br>Faults ranked by urgency</td>
-    <td width="50%" valign="top"><a href="../media/images/charger-detail.png"><img src="../media/images/charger-detail.png" width="100%" alt="Charger details: Status, sessions and events"></a><br><b>Charger details</b><br>Status, sessions and events</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><a href="../media/images/reports.png"><img src="../media/images/reports.png" width="100%" alt="Reports: Performance by period and site"></a><br><b>Reports</b><br>Performance by period and site</td>
-    <td width="50%" valign="top"><a href="../media/images/dark-theme.png"><img src="../media/images/dark-theme.png" width="100%" alt="Dark theme: The same dashboard, dark"></a><br><b>Dark theme</b><br>The same dashboard, dark</td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/monitor-manager.png"><img src="../media/screenshots/monitor-manager.png" width="100%" alt="Manager board: Network performance at a glance"></a><br>
+      <b>Manager board</b><br>Network performance at a glance
+    </td>
+    <td width="50%" valign="top">
+      <a href="../media/screenshots/monitor-field.png"><img src="../media/screenshots/monitor-field.png" width="100%" alt="Field board: Jobs and chargers in the field"></a><br>
+      <b>Field board</b><br>Jobs and chargers in the field
+    </td>
   </tr>
 </table>
 
-## Monitor boards
+## Film
 
-<table>
-  <tr>
-    <td width="50%" valign="top"><a href="../media/images/monitor-manager.png"><img src="../media/images/monitor-manager.png" width="100%" alt="Manager board: Network performance at a glance"></a><br><b>Manager board</b><br>Network performance at a glance</td>
-    <td width="50%" valign="top"><a href="../media/images/monitor-field.png"><img src="../media/images/monitor-field.png" width="100%" alt="Field engineer board: Jobs and chargers in the field"></a><br><b>Field engineer board</b><br>Jobs and chargers in the field</td>
-  </tr>
-</table>
-
-## Videos
-
-- [Diagnosing a repeated fault, from the question to the cited manual page (MP4, 46 seconds)](../media/videos/s01-diagnosis.mp4)
+[Watch the EVDash film (MP4, 70 seconds)](../media/videos/evdash-film.mp4)
 
 [← Back to the overview](../README.md)
