@@ -16,7 +16,9 @@ Charging networks mix many vendors, each with its own cryptic fault codes. Fault
 
 *"Why does this one keep failing?"* The assistant compares the charger's events, earlier faults, neighbouring units and software version. It gives a likely cause, a confidence level limited by the evidence, and what to check first.
 
-[![A repeated fault explained with charger events and the vendor document](media/screenshots/s11-diagnosis-copilot.png)](media/screenshots/s11-diagnosis-copilot.png)
+![The assistant opens with what it noticed, and a question is ready to send](media/screenshots/copilot-start.png)
+
+[See the full answer with evidence and sources](media/screenshots/s11-diagnosis-copilot.png)
 
 ## Hybrid retrieval with sources you can open
 

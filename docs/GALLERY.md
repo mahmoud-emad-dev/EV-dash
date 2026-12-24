@@ -36,25 +36,29 @@ Select an image to open it at full size. All screens use simulated data.
 <table>
   <tr>
     <td width="50%" valign="top">
+      <a href="../media/screenshots/copilot-start.png"><img src="../media/screenshots/copilot-start.png" width="100%" alt="Assistant start page: What it noticed, and a question ready to send"></a><br>
+      <b>Assistant start page</b><br>What it noticed, and a question ready to send
+    </td>
+    <td width="50%" valign="top">
       <a href="../media/screenshots/s11-diagnosis-copilot.png"><img src="../media/screenshots/s11-diagnosis-copilot.png" width="100%" alt="Diagnosis on the full page: Evidence, checks and sources"></a><br>
       <b>Diagnosis on the full page</b><br>Evidence, checks and sources
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="../media/screenshots/s12-exact-code.png"><img src="../media/screenshots/s12-exact-code.png" width="100%" alt="Exact vendor code: Its published meaning and source"></a><br>
       <b>Exact vendor code</b><br>Its published meaning and source
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="../media/screenshots/s13-symptom-search.png"><img src="../media/screenshots/s13-symptom-search.png" width="100%" alt="Symptom search: A problem described in plain words"></a><br>
       <b>Symptom search</b><br>A problem described in plain words
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="../media/screenshots/s14-past-case.png"><img src="../media/screenshots/s14-past-case.png" width="100%" alt="Past case: An earlier case beside the published source"></a><br>
       <b>Past case</b><br>An earlier case beside the published source
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="../media/screenshots/s15-session-analysis.png"><img src="../media/screenshots/s15-session-analysis.png" width="100%" alt="Session analysis: Charger events around a failed session"></a><br>
       <b>Session analysis</b><br>Charger events around a failed session
