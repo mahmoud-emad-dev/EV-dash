@@ -10,9 +10,9 @@ Charger manufacturers describe the same fault in different ways. EVDash puts the
 
 | Content | Amount |
 |---|---|
-| Fault types | 57 |
-| Vendor error codes | 241, from 9 manufacturers |
-| Public documents available to cite | 40 |
+| Fault types in the catalogue | 57 |
+| Indexed vendor fault entries | 238, from 9 manufacturers |
+| Public documents cited by the passages | 20 |
 | Searchable passages | 267 |
 | Of these, from an Open Charge Alliance public document | 8 |
 | Past cases | Read live from work orders and cleared incidents the user may open; not stored in the index |

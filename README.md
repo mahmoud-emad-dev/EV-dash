@@ -51,9 +51,9 @@ Availability, energy, sessions and repeated faults, compared over time and follo
 
 | | |
 |---|---|
-| **Hybrid retrieval (RAG)** | Exact vendor code, BM25 text search and semantic embeddings, over 57 fault types, 241 vendor codes and 267 passages |
+| **Hybrid retrieval (RAG)** | Exact vendor code, BM25 text search and semantic embeddings, over 267 passages with vendor fault codes from 9 manufacturers |
 | **Code computes, the model explains** | Code reads the data and builds a fact sheet. The model writes only from that sheet |
-| **Every answer is checked** | Numbers, charger IDs, sources, confidence, safety and access |
+| **Model answers are checked** | Code checks numbers, charger IDs, sources, confidence and safety rules. Access is enforced before the model runs |
 | **Findings on each page** | What needs attention here, each with a question that opens it |
 | **Planning** | Who goes where today, including an engineer booked in two cities |
 | **Conversation memory** | *"ok write omar a message"* works without repeating the context |

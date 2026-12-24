@@ -9,7 +9,7 @@ A language model writes well, but it can invent a number or sound too certain. E
 | Check | What it prevents |
 |---|---|
 | **Numbers** | A number that is not in the fact sheet |
-| **Sites and chargers** | An unknown charger ID, or one site's figure given to another |
+| **Sites and chargers** | An unknown charger ID, or one site's percentage given to another |
 | **Sources** | A citation to a document that was not retrieved |
 | **Confidence** | A level higher than the evidence allows. Code sets the limit |
 | **Safety** | A reset advised for a protection fault, or a claim that an action was carried out |
